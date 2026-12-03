@@ -8,10 +8,10 @@ repository = "https://github.com/mtorromeo/zed-modsecurity"
 
 [grammars.modsecurity]
 repository = "https://github.com/mtorromeo/zed-modsecurity"
-rev = "f013e0af59173ba2dbca53148b4f9eb7aa7e1796"
+rev = "70c86d3ea5df20369863b7c49f5aec77e0bebc2f"
 path = "grammar"
 
 [grammars.modsecurity_audit_log]
 repository = "https://github.com/mtorromeo/zed-modsecurity"
-rev = "HEAD"
+rev = "70c86d3ea5df20369863b7c49f5aec77e0bebc2f"
 path = "grammar-audit-log"
