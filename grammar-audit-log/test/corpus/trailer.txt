@@ -1,0 +1,112 @@
+================================================================================
+v2 messages
+================================================================================
+
+--a-H--
+Message: Warning. Match of "rx ^OPTIONS$" against "REQUEST_METHOD" required. [file "/etc/x.conf"] [line "12"] [id "1000"] [msg "A \"quoted\" message"]
+Apache-Error: [file "apache2_util.c"] [line 271] [level 3] ModSecurity: Access denied
+Action: Intercepted (phase 2)
+Engine-Mode: "ENABLED"
+Server: Apache
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (trailer_part
+    (boundary)
+    (trailer_line
+      (field_name)
+      (level)
+      (text)
+      (quoted)
+      (text)
+      (quoted)
+      (text)
+      (tag
+        (tag_name)
+        (tag_value))
+      (tag
+        (tag_name)
+        (tag_value))
+      (tag
+        (tag_name)
+        (tag_value))
+      (tag
+        (tag_name)
+        (tag_value)))
+    (trailer_line
+      (field_name)
+      (tag
+        (tag_name)
+        (tag_value))
+      (text)
+      (text)
+      (text)
+      (text))
+    (trailer_line
+      (field_name)
+      (text))
+    (trailer_line
+      (field_name)
+      (quoted))
+    (trailer_line
+      (field_name)
+      (text))))
+
+================================================================================
+v3 messages
+================================================================================
+
+---a---H--
+ModSecurity: Access denied with code 403 (phase 2). Matched "Operator `Ge' with parameter `5' against variable `TX:SCORE' (Value: `5' ) [file "/x.conf"] [line "222"] [rev ""] [data ""]
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (trailer_part
+    (boundary)
+    (trailer_line
+      (field_name)
+      (level)
+      (text)
+      (text)
+      (text)
+      (backtick_quoted)
+      (text)
+      (backtick_quoted)
+      (text)
+      (backtick_quoted)
+      (text)
+      (backtick_quoted)
+      (text)
+      (tag
+        (tag_name)
+        (tag_value))
+      (tag
+        (tag_name)
+        (tag_value))
+      (tag
+        (tag_name))
+      (tag
+        (tag_name)))))
+
+================================================================================
+Quoted string with brackets
+================================================================================
+
+--a-H--
+Message: Pattern match "[a-z]+ \\d" at ARGS:x. [id "1"]
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (trailer_part
+    (boundary)
+    (trailer_line
+      (field_name)
+      (text)
+      (quoted)
+      (text)
+      (tag
+        (tag_name)
+        (tag_value)))))

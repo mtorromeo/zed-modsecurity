@@ -1,0 +1,159 @@
+================================================================================
+v2 entry
+================================================================================
+
+--c7036611-A--
+[09/Jan/2008:12:27:56 +0000] OSD4l1BEUOkAAHZ8Y3QAAAAH 209.90.77.54 64995 80.68.80.233 80
+--c7036611-B--
+GET /?a=1 HTTP/1.1
+Host: www.example.com
+Accept:
+
+--c7036611-F--
+HTTP/1.1 403 Forbidden
+Content-Length: 202
+
+--c7036611-Z--
+
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (entry
+    (header_part
+      (boundary)
+      (audit_header
+        (timestamp)
+        (transaction_id)
+        (address)
+        (port)
+        (address)
+        (port)))
+    (request_headers_part
+      (boundary)
+      (request_line
+        (method)
+        (target)
+        (protocol))
+      (header
+        (header_name)
+        (header_value))
+      (header
+        (header_name)))
+    (response_headers_part
+      (boundary)
+      (status_line
+        (protocol)
+        (status_code)
+        (reason))
+      (header
+        (header_name)
+        (header_value)))
+    (body_part
+      (boundary)
+      (body))))
+
+================================================================================
+v3 entry
+================================================================================
+
+---Lm20Vggw---A--
+[07/Aug/2025:18:00:57 +0200] 17545824577.300397 200.249.12.31 2313 200.249.12.31 80
+---Lm20Vggw---B--
+- / HTTP/1.1
+
+---Lm20Vggw---F--
+HTTP/1.1 403
+
+---Lm20Vggw---Z--
+
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (entry
+    (header_part
+      (boundary)
+      (audit_header
+        (timestamp)
+        (transaction_id)
+        (address)
+        (port)
+        (address)
+        (port)))
+    (request_headers_part
+      (boundary)
+      (request_line
+        (method)
+        (target)
+        (protocol)))
+    (response_headers_part
+      (boundary)
+      (status_line
+        (protocol)
+        (status_code)))
+    (body_part
+      (boundary)
+      (body))))
+
+================================================================================
+Multiple entries
+================================================================================
+
+--aaaa-A--
+[01/Jan/2024:00:00:00 +0000] x 1.1.1.1 1 2.2.2.2 80
+--aaaa-Z--
+
+--bbbb-A--
+[01/Jan/2024:00:00:01 +0000] y 1.1.1.1 2 2.2.2.2 80
+--bbbb-Z--
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (entry
+    (header_part
+      (boundary)
+      (audit_header
+        (timestamp)
+        (transaction_id)
+        (address)
+        (port)
+        (address)
+        (port)))
+    (body_part
+      (boundary)
+      (body)))
+  (entry
+    (header_part
+      (boundary)
+      (audit_header
+        (timestamp)
+        (transaction_id)
+        (address)
+        (port)
+        (address)
+        (port)))
+    (body_part
+      (boundary)
+      (body))))
+
+================================================================================
+Log fragment without part A
+================================================================================
+
+--aaaa-H--
+Stopwatch: 1 2 (- - -)
+--aaaa-Z--
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (trailer_part
+    (boundary)
+    (trailer_line
+      (field_name)
+      (text)))
+  (body_part
+    (boundary)
+    (body)))

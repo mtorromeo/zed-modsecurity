@@ -1,0 +1,11 @@
+name = "ModSecurity Audit Log"
+grammar = "modsecurity_audit_log"
+path_suffixes = ["modsec_audit.log", "modsecurity_audit.log"]
+first_line_pattern = '^-{2,3}[0-9A-Za-z]+-{1,3}A--\s*$'
+tab_size = 4
+hard_tabs = false
+brackets = [
+  { start = "[", end = "]", close = true, newline = false },
+  { start = "(", end = ")", close = true, newline = false },
+  { start = "\"", end = "\"", close = true, newline = false },
+]

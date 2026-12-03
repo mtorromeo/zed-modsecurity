@@ -289,3 +289,26 @@ SECACTION "id:9"
       (action
         (action_name)
         (action_value)))))
+
+================================================================================
+Whitespace before closing quotes (audit log part K)
+================================================================================
+
+SecRule "ARGS " "@detectSQLi " "phase:2,id:1 "
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (rule
+    (variables
+      (variable
+        (variable_name)))
+    (operator
+      (operator_name))
+    (actions
+      (action
+        (action_name)
+        (action_value))
+      (action
+        (action_name)
+        (action_value)))))

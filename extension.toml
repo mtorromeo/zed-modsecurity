@@ -1,12 +1,17 @@
 id = "modsecurity"
 name = "ModSecurity"
-version = "1.0.0"
+version = "1.1.0"
 schema_version = 1
 authors = ["Massimiliano Torromeo <massimiliano.torromeo@gmail.com>"]
-description = "ModSecurity (SecLang) v2/v3 configuration language support"
+description = "ModSecurity (SecLang) v2/v3 configuration language and audit log support"
 repository = "https://github.com/mtorromeo/zed-modsecurity"
 
 [grammars.modsecurity]
 repository = "https://github.com/mtorromeo/zed-modsecurity"
 rev = "f013e0af59173ba2dbca53148b4f9eb7aa7e1796"
 path = "grammar"
+
+[grammars.modsecurity_audit_log]
+repository = "https://github.com/mtorromeo/zed-modsecurity"
+rev = "HEAD"
+path = "grammar-audit-log"

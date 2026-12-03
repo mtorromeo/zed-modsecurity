@@ -1,0 +1,24 @@
+{
+  "$schema": "https://tree-sitter.github.io/tree-sitter/assets/schemas/config.schema.json",
+  "grammars": [
+    {
+      "name": "modsecurity_audit_log",
+      "camelcase": "ModsecurityAuditLog",
+      "title": "ModSecurity Audit Log",
+      "scope": "source.modsecurity-audit-log",
+      "path": ".",
+      "file-types": ["modsec_audit.log", "modsecurity_audit.log"],
+      "first-line-regex": "^-{2,3}[0-9A-Za-z]+-{1,3}A--",
+      "highlights": "../languages/modsecurity-audit-log/highlights.scm",
+      "injections": "../languages/modsecurity-audit-log/injections.scm",
+      "injection-regex": "^(modsecurity[-_]audit[-_]log|modsec[-_]audit)$"
+    }
+  ],
+  "metadata": {
+    "version": "1.0.0",
+    "license": "MIT",
+    "description": "ModSecurity native audit log grammar",
+    "authors": [{ "name": "Massimiliano Torromeo", "email": "massimiliano.torromeo@gmail.com" }],
+    "links": { "repository": "https://github.com/mtorromeo/zed-modsecurity" }
+  }
+}

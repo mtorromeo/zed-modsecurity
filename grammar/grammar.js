@@ -170,7 +170,7 @@ module.exports = grammar({
 
     variables: $ => choice(
       $._variable_list,
-      seq('"', $._variable_list, token.immediate('"')),
+      seq('"', $._variable_list, '"'),
     ),
 
     _variable_list: $ => sepBy1($.variable, token.immediate('|')),
@@ -203,7 +203,7 @@ module.exports = grammar({
           seq(optional($.negation), field('argument', $.operator_argument)),
           $.negation,
         )),
-        token.immediate('"'),
+        '"',
       ),
       seq(
         optional($.negation),
@@ -237,7 +237,7 @@ module.exports = grammar({
       seq(
         '"',
         optional(seq(sepBy1($.action, ','), optional(','))),
-        token.immediate('"'),
+        '"',
       ),
       sepBy1(alias($._bare_action, $.action), token.immediate(',')),
     ),

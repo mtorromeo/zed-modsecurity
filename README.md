@@ -42,13 +42,35 @@ in your Zed settings, for example:
 }
 ```
 
+## Audit logs
+
+A second language, **ModSecurity Audit Log**, highlights audit logs in the
+native format (`SecAuditLogFormat Native`) written by ModSecurity v2 and v3:
+
+- part boundaries (`--c7036611-A--`, `---Lm20Vggw---A--`), the part A header
+  (timestamp, transaction id, addresses and ports), request and response lines
+  and headers (parts B and F)
+- the part H trailer: `Message:`/`ModSecurity:` lines with their outcome
+  (`Warning.`, `Access denied with code 403 (phase 2).`), quoted values and
+  metadata tags such as `[id "942100"]` and `[msg "…"]`
+- the matched rules of part K, highlighted as ModSecurity rules
+- request and response bodies, highlighted as JSON or HTML when they look like
+  one of them
+- outline of entries and their parts
+
+It claims files named `modsec_audit.log` and `modsecurity_audit.log`, and any
+file whose first line is a part A boundary, such as the per-transaction files
+of the concurrent log storage. The JSON format (`SecAuditLogFormat JSON`) is
+plain JSON. Line prefixes added by `SecAuditLogPrefix` and the index file of
+concurrent logging are not supported.
+
 ## Development
 
 ```sh
-cd grammar
+cd grammar # or grammar-audit-log
 tree-sitter generate
 tree-sitter test
-tree-sitter parse ../examples/modsecurity.conf
+tree-sitter parse ../examples/modsecurity.conf # or ../examples/modsec_audit.log
 ```
 
 Install the extension in Zed with `zed: install dev extension` and select this
