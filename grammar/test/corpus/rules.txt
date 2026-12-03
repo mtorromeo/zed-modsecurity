@@ -1,0 +1,291 @@
+================================================================================
+Rule with explicit operator
+================================================================================
+
+SecRule ARGS "@rx foo" "id:1,deny"
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (rule
+    (variables
+      (variable
+        (variable_name)))
+    (operator
+      (operator_name)
+      (operator_argument))
+    (actions
+      (action
+        (action_name)
+        (action_value))
+      (action
+        (action_name)))))
+
+================================================================================
+Rule with implicit operator and unquoted actions
+================================================================================
+
+SecRule REMOTE_ADDR "^192\.168\.1\.100$" auditlog,phase:1,id:100,allow
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (rule
+    (variables
+      (variable
+        (variable_name)))
+    (operator
+      (operator_argument))
+    (actions
+      (action
+        (action_name))
+      (action
+        (action_name)
+        (action_value))
+      (action
+        (action_name)
+        (action_value))
+      (action
+        (action_name)))))
+
+================================================================================
+Rule with unquoted operator
+================================================================================
+
+SecRule ARGS:p dirty "id:8"
+SecRule &ARGS !^0$ "id:10"
+SecRule ARGS @unconditionalMatch "id:11"
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (rule
+    (variables
+      (variable
+        (variable_name)
+        (selector)))
+    (operator
+      (operator_argument))
+    (actions
+      (action
+        (action_name)
+        (action_value))))
+  (rule
+    (variables
+      (variable
+        (count)
+        (variable_name)))
+    (operator
+      (negation)
+      (operator_argument))
+    (actions
+      (action
+        (action_name)
+        (action_value))))
+  (rule
+    (variables
+      (variable
+        (variable_name)))
+    (operator
+      (operator_name))
+    (actions
+      (action
+        (action_name)
+        (action_value)))))
+
+================================================================================
+Negated operator with macro
+================================================================================
+
+SecRule REQUEST_METHOD "!@within %{tx.allowed_methods}" "id:2"
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (rule
+    (variables
+      (variable
+        (variable_name)))
+    (operator
+      (negation)
+      (operator_name)
+      (operator_argument
+        (macro_expansion)))
+    (actions
+      (action
+        (action_name)
+        (action_value)))))
+
+================================================================================
+Variable lists
+================================================================================
+
+SecRule ARGS|!ARGS:z|&REQUEST_HEADERS_NAMES|TX:/^MSC_/|XML:/*|XML://@* "@eq 0" "id:3"
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (rule
+    (variables
+      (variable
+        (variable_name))
+      (variable
+        (exclusion)
+        (variable_name)
+        (selector))
+      (variable
+        (count)
+        (variable_name))
+      (variable
+        (variable_name)
+        (regex_selector))
+      (variable
+        (variable_name)
+        (selector))
+      (variable
+        (variable_name)
+        (selector)))
+    (operator
+      (operator_name)
+      (operator_argument))
+    (actions
+      (action
+        (action_name)
+        (action_value)))))
+
+================================================================================
+Quoted variable list
+================================================================================
+
+SecRule "ARGS|REQUEST_HEADERS:User-Agent" "@contains x" "id:4"
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (rule
+    (variables
+      (variable
+        (variable_name))
+      (variable
+        (variable_name)
+        (selector)))
+    (operator
+      (operator_name)
+      (operator_argument))
+    (actions
+      (action
+        (action_name)
+        (action_value)))))
+
+================================================================================
+Escaped quotes in operator
+================================================================================
+
+SecRule ARGS "@rx [\"'`]x" "id:5"
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (rule
+    (variables
+      (variable
+        (variable_name)))
+    (operator
+      (operator_name)
+      (operator_argument))
+    (actions
+      (action
+        (action_name)
+        (action_value)))))
+
+================================================================================
+Line continuation
+================================================================================
+
+SecRule ARGS "@pm a b" \
+    "id:6,\
+    phase:2,\
+    block"
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (rule
+    (variables
+      (variable
+        (variable_name)))
+    (operator
+      (operator_name)
+      (operator_argument))
+    (actions
+      (action
+        (action_name)
+        (action_value))
+      (action
+        (action_name)
+        (action_value))
+      (action
+        (action_name)))))
+
+================================================================================
+Chained rules
+================================================================================
+
+SecRule REQUEST_METHOD "@streq POST" "id:7,chain"
+    SecRule REQUEST_HEADERS:Content-Type "@beginsWith text" "t:none"
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (rule
+    (variables
+      (variable
+        (variable_name)))
+    (operator
+      (operator_name)
+      (operator_argument))
+    (actions
+      (action
+        (action_name)
+        (action_value))
+      (action
+        (action_name))))
+  (rule
+    (variables
+      (variable
+        (variable_name)
+        (selector)))
+    (operator
+      (operator_name)
+      (operator_argument))
+    (actions
+      (action
+        (action_name)
+        (action_value)))))
+
+================================================================================
+Case-insensitive directive names
+================================================================================
+
+secrule ARGS "@rx x" "id:8"
+SECACTION "id:9"
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (rule
+    (variables
+      (variable
+        (variable_name)))
+    (operator
+      (operator_name)
+      (operator_argument))
+    (actions
+      (action
+        (action_name)
+        (action_value))))
+  (action_directive
+    (actions
+      (action
+        (action_name)
+        (action_value)))))

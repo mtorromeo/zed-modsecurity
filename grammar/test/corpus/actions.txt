@@ -1,0 +1,124 @@
+================================================================================
+Action values
+================================================================================
+
+SecAction "id:'1',msg:'A \"quoted\" message',t:none,t:lowercase,setvar:tx.score=+5,setvar:!tx.foo"
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (action_directive
+    (actions
+      (action
+        (action_name)
+        (quoted_value))
+      (action
+        (action_name)
+        (quoted_value))
+      (action
+        (action_name)
+        (action_value))
+      (action
+        (action_name)
+        (action_value))
+      (action
+        (action_name)
+        (action_value))
+      (action
+        (action_name)
+        (action_value)))))
+
+================================================================================
+Macros in action values
+================================================================================
+
+SecAction "id:2,logdata:'%{TX.0} in %{MATCHED_VAR_NAME}',setvar:'tx.%{rule.id}-x=%{tx.0}',setsid:%{REQUEST_COOKIES:JSESSIONID}"
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (action_directive
+    (actions
+      (action
+        (action_name)
+        (action_value))
+      (action
+        (action_name)
+        (quoted_value
+          (macro_expansion)
+          (macro_expansion)))
+      (action
+        (action_name)
+        (quoted_value
+          (macro_expansion)
+          (macro_expansion)))
+      (action
+        (action_name)
+        (action_value
+          (macro_expansion))))))
+
+================================================================================
+Control actions
+================================================================================
+
+SecAction "id:3,ctl:ruleRemoveTargetById=942100;ARGS:password,ctl:auditLogParts=+E,skipAfter:END-X"
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (action_directive
+    (actions
+      (action
+        (action_name)
+        (action_value))
+      (action
+        (action_name)
+        (action_value))
+      (action
+        (action_name)
+        (action_value))
+      (action
+        (action_name)
+        (action_value)))))
+
+================================================================================
+Quoted value spanning lines
+================================================================================
+
+SecAction "id:4,\
+    logdata:'a %{x}, \
+    b'"
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (action_directive
+    (actions
+      (action
+        (action_name)
+        (action_value))
+      (action
+        (action_name)
+        (quoted_value
+          (macro_expansion))))))
+
+================================================================================
+Default action
+================================================================================
+
+SecDefaultAction "phase:2,log,auditlog,pass"
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (action_directive
+    (actions
+      (action
+        (action_name)
+        (action_value))
+      (action
+        (action_name))
+      (action
+        (action_name))
+      (action
+        (action_name)))))

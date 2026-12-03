@@ -1,0 +1,23 @@
+{
+  "$schema": "https://tree-sitter.github.io/tree-sitter/assets/schemas/config.schema.json",
+  "grammars": [
+    {
+      "name": "modsecurity",
+      "camelcase": "ModSecurity",
+      "title": "ModSecurity",
+      "scope": "source.modsecurity",
+      "path": ".",
+      "file-types": ["modsecurity.conf", "crs-setup.conf"],
+      "highlights": "../languages/modsecurity/highlights.scm",
+      "injections": "../languages/modsecurity/injections.scm",
+      "injection-regex": "^(modsecurity|modsec|seclang)$"
+    }
+  ],
+  "metadata": {
+    "version": "1.0.0",
+    "license": "MIT",
+    "description": "ModSecurity (SecLang) configuration language grammar",
+    "authors": [{ "name": "Massimiliano Torromeo", "email": "massimiliano.torromeo@gmail.com" }],
+    "links": { "repository": "https://github.com/mtorromeo/zed-modsecurity" }
+  }
+}

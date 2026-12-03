@@ -1,0 +1,12 @@
+id = "modsecurity"
+name = "ModSecurity"
+version = "1.0.0"
+schema_version = 1
+authors = ["Massimiliano Torromeo <massimiliano.torromeo@gmail.com>"]
+description = "ModSecurity (SecLang) v2/v3 configuration language support"
+repository = "https://github.com/mtorromeo/zed-modsecurity"
+
+[grammars.modsecurity]
+repository = "https://github.com/mtorromeo/zed-modsecurity"
+rev = "HEAD"
+path = "grammar"

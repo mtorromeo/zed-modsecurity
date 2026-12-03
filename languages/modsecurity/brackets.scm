@@ -1,0 +1,7 @@
+(start_tag "<" @open ">" @close)
+(end_tag "</" @open ">" @close)
+(string "\"" @open "\"" @close)
+(variables "\"" @open "\"" @close)
+(operator "\"" @open "\"" @close)
+(actions "\"" @open "\"" @close)
+(quoted_value "'" @open "'" @close)

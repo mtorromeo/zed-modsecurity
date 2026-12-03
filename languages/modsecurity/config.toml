@@ -1,0 +1,21 @@
+name = "ModSecurity"
+grammar = "modsecurity"
+path_suffixes = [
+  "modsecurity.conf",
+  "modsecurity.conf-recommended",
+  "crs-setup.conf",
+  "crs-setup.conf.example",
+  "modsec",
+  "modsecurity",
+]
+line_comments = ["# "]
+tab_size = 4
+word_characters = ["@", "_", "-"]
+brackets = [
+  { start = "\"", end = "\"", close = true, newline = false, not_in = ["string", "comment"] },
+  { start = "'", end = "'", close = true, newline = false, not_in = ["comment"] },
+  { start = "%{", end = "}", close = true, newline = false, not_in = ["comment"] },
+  { start = "(", end = ")", close = true, newline = false, not_in = ["comment"] },
+  { start = "[", end = "]", close = true, newline = false, not_in = ["comment"] },
+  { start = "<", end = ">", close = false, newline = false, not_in = ["string", "comment"] },
+]

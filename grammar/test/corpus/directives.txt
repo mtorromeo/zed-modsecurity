@@ -1,0 +1,162 @@
+================================================================================
+Generic directives
+================================================================================
+
+SecRuleEngine DetectionOnly
+SecRequestBodyLimit 13107200
+SecAuditLogRelevantStatus "^(?:5|4(?!04))"
+SecResponseBodyMimeType text/plain text/html
+SecRuleRemoveById 920350 941000-941999
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (directive
+    (directive_name)
+    (word))
+  (directive
+    (directive_name)
+    (word))
+  (directive
+    (directive_name)
+    (string
+      (string_content)))
+  (directive
+    (directive_name)
+    (word)
+    (word))
+  (directive
+    (directive_name)
+    (word)
+    (word)))
+
+================================================================================
+Includes and markers
+================================================================================
+
+Include /etc/modsecurity/*.conf
+IncludeOptional rules/*.conf
+SecMarker "END-HOST-CHECK"
+SecMarker END_X
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (include
+    (word))
+  (include
+    (word))
+  (marker
+    (string
+      (string_content)))
+  (marker
+    (word)))
+
+================================================================================
+Rule updates
+================================================================================
+
+SecRuleUpdateTargetById 941100 "!REQUEST_COOKIES:/^_ga(?:_\w+)?$/"
+SecRuleUpdateTargetByTag "attack-sqli" "!ARGS:foo"
+SecRuleUpdateActionById 942100 "pass"
+SecRuleScript /etc/modsecurity/check.lua "id:5,block"
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (update_target_directive
+    (word)
+    (variables
+      (variable
+        (exclusion)
+        (variable_name)
+        (regex_selector))))
+  (update_target_directive
+    (string
+      (string_content))
+    (variables
+      (variable
+        (exclusion)
+        (variable_name)
+        (selector))))
+  (update_action_directive
+    (word)
+    (actions
+      (action
+        (action_name))))
+  (rule_script
+    (word)
+    (actions
+      (action
+        (action_name)
+        (action_value))
+      (action
+        (action_name)))))
+
+================================================================================
+Sections
+================================================================================
+
+<IfModule security2_module>
+    SecRuleEngine On
+
+    <LocationMatch "^/admin">
+        SecRuleEngine Off
+    </LocationMatch>
+</IfModule>
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (section
+    (start_tag
+      (tag_name)
+      (word))
+    (directive
+      (directive_name)
+      (word))
+    (section
+      (start_tag
+        (tag_name)
+        (string
+          (string_content)))
+      (directive
+        (directive_name)
+        (word))
+      (end_tag
+        (tag_name)))
+    (end_tag
+      (tag_name))))
+
+================================================================================
+Comments and blank lines
+================================================================================
+
+# comment
+
+  # indented comment
+SecRuleEngine On
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (comment_line
+    (comment))
+  (comment_line
+    (comment))
+  (directive
+    (directive_name)
+    (word)))
+
+================================================================================
+No trailing newline
+================================================================================
+
+SecRuleEngine On
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (directive
+    (directive_name)
+    (word)))
